@@ -1,0 +1,73 @@
+Name: Reem Waleed
+ID: 24100551
+Course: CSE233 - Operating Systems - Assignment 2
+
+=====================================
+PART 1: CODE EXPLANATION
+=====================================
+
+1) process_creation.c
+Shows how to create a new process with fork().
+- fork() makes a copy of the current process. The copy is the child.
+- fork() returns 0 in the child, the child's PID in the parent, and a negative number if it failed.
+- The if/else checks this value, so the child and the parent each print their own message with their PID (getpid()).
+- Output: two lines, one from the parent and one from the child. The order can change.
+
+2) file1.c
+Defines a function hello() that prints "Hello from file1!". It has no main(), so it cannot run alone.
+
+3) file2.c
+Has main(), which calls hello(). The line "void hello();" only declares the function. The real code is in file1.c.
+The linker connects the call to the real function.
+
+4) simple_program.c
+A simple program that prints one line using printf(). It is used with ldd to see which shared libraries it needs.
+
+5) Makefile
+Automates compiling. It has these targets:
+- all: builds process_creation, output_program and simple_program.
+- process_creation: compiles process_creation.c.
+- output_program: compiles and links file1.c and file2.c.
+- simple_program: compiles simple_program.c.
+- clean: deletes the executables.
+Run "make" to build and "make clean" to remove.
+
+=====================================
+PART 2: SHELL EXERCISES (Exercises 2, 3, 4)
+=====================================
+
+sleep 300 &        -> runs sleep in the background.
+jobs               -> lists the background jobs.
+ps aux | grep sleep-> shows the sleep process and its PID.
+kill <PID>         -> stops (terminates) the process.
+kill -STOP <PID>   -> pauses the process.
+kill -CONT <PID>   -> resumes the paused process.
+
+=====================================
+PART 3: THEORY
+=====================================
+
+What is the Linker?
+The linker takes one or more object files (.o) and libraries and combines them into one executable file.
+It connects function calls to their real code (symbol resolution) and fixes the addresses.
+Example: it connects hello() in file2.c to its code in file1.c.
+
+What is the Loader?
+The loader is part of the operating system. When we run a program, it copies the executable from disk into memory,
+loads the needed shared libraries, sets up the stack, and then starts the program.
+
+=====================================
+PART 4: EXERCISE TASKS
+=====================================
+
+Exercise 5 task (modify a file and recompile):
+I changed the message in file1.c and compiled again with "make". The new message appeared when I ran the program.
+This shows that the linker builds the final program from the latest object files. If a function is missing
+(for example, if file1.c is not given to gcc), the linker gives an "undefined reference to hello" error.
+
+Exercise 6 task (ldd):
+ldd simple_program usually shows:
+- linux-vdso.so.1 (a virtual library from the kernel)
+- libc.so.6 (the C library, which has printf)
+- /lib64/ld-linux-x86-64.so.2 (the dynamic loader)
+The loader loads these libraries into memory when the program starts.
